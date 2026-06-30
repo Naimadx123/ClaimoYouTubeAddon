@@ -1,0 +1,53 @@
+# ClaimoYouTubeAddon — YouTube voucher requirements for Claimo.
+#
+# Registers these requirement types you can use in Claimo voucher files:
+#   youtube_subscribe  (target: a channel — URL, @handle, or UC… id)
+#   youtube_comment    (target: a video  — watch URL, youtu.be/shorts URL, or video id)
+#   youtube_like       (target: a video)
+#
+# Players link their channel with /youtube link <@handle | channel URL>, then /youtube verify.
+
+# Where player -> YouTube channel links are stored.
+# type: yaml | sqlite | mysql | mariadb | postgresql
+#   yaml   -> plugins/ClaimoYouTubeAddon/links.yml  (no setup, single server)
+#   sqlite -> plugins/ClaimoYouTubeAddon/links.db   (no setup, single server)
+#   mysql / mariadb / postgresql -> shared database (multi-server friendly)
+# Changing the storage type requires a server restart.
+storage:
+  type: yaml
+  host: localhost
+  port: 3306
+  database: claimoyt
+  username: root
+  password: ""
+  table-prefix: claimoyt_
+  pool-size: 10
+
+# How interactions are verified.
+verifier:
+  # api    -> uses the YouTube Data API v3 (needs api-key below).
+  # manual -> staff approve interactions with /youtube approve; no external service.
+  # Leave blank/auto to pick api when an api-key is set, otherwise manual.
+  type: ""
+
+  # YouTube Data API v3 key (Google Cloud console → enable "YouTube Data API v3" → create API key).
+  api-key: ""
+
+  # What the API can and can't do:
+  #   comment   -> fully checked via the API (scans the video's comments for your channel).
+  #   subscribe -> checked via the API, but only if the player's subscriptions are PUBLIC;
+  #                private subscriptions fall back to manual approval.
+  #   like      -> YouTube has no public "who liked" endpoint, so likes ALWAYS use manual approval.
+  # Any API error (quota/network) also falls back to manual approval, so a hiccup never grants a reward.
+
+  # Max pages (of 100 comments, newest first) to scan for a youtube_comment check.
+  comment-max-pages: 5
+
+  # Whether a requirement only counts a channel the player has verified ownership of.
+  require-verified-ownership: true
+
+  manual:
+    # When true, /youtube verify trusts the player and marks the channel verified immediately.
+    # When false, ownership is proven by placing the issued code in the channel description
+    # (api mode reads it automatically) or confirmed by an admin via /youtube set.
+    auto-verify-ownership: false

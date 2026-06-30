@@ -1,0 +1,29 @@
+name: ClaimoYouTubeAddon
+version: '${version}'
+
+main: zone.vao.claimoYouTube.ClaimoYouTubeAddon
+api-version: '1.21'
+load: POSTWORLD
+author: "Naimad (dc: 4g0)"
+description: "YouTube voucher requirements for Claimo (subscribe / comment / like)."
+depend: [Claimo]
+
+libraries:
+  - "com.zaxxer:HikariCP:${hikariVersion}"
+  - "org.xerial:sqlite-jdbc:3.50.1.0"
+  - "com.mysql:mysql-connector-j:9.3.0"
+  - "org.postgresql:postgresql:42.7.7"
+
+commands:
+  youtube:
+    description: Link and manage your YouTube channel for Claimo rewards.
+    usage: "/youtube <link|verify|unlink|list>"
+    aliases: [yt, cyt]
+
+permissions:
+  claimoyt.use:
+    description: Allows linking and managing your own YouTube channel.
+    default: true
+  claimoyt.admin:
+    description: Allows approving interactions, force-linking, and reloading.
+    default: op

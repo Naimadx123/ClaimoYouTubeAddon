@@ -1,0 +1,45 @@
+# All player-facing text (MiniMessage). <prefix> is prepended to command feedback.
+prefix: "<gray>[<red>YouTube</red>]</gray> "
+
+# Requirement checklist lines (no prefix; Claimo wraps them with check/cross).
+# <link> is a shortened, clickable link to the channel/video.
+requirement-youtube: "<verb> <link>"
+requirement-youtube-needs-link: "Link your YouTube first: <white>/youtube link <your channel></white>"
+requirement-youtube-error: "Couldn't verify YouTube (<verb> <link>) right now — try again shortly"
+requirement-youtube-misconfigured: "This YouTube requirement has no target configured"
+
+# /youtube command feedback.
+cmd-usage: "<gray>Usage: <white>/youtube <link|verify|unlink|list></white>"
+cmd-players-only: "<red>Only players can use this command."
+cmd-no-permission: "<red>You don't have permission to do that."
+cmd-unknown-action: "<red>Unknown action '<action>'. Use subscribe, comment, or like."
+
+cmd-link-usage: "<gray>Usage: <white>/youtube link <@handle or channel URL></white>"
+cmd-link-resolving: "<gray>Looking up that YouTube channel…"
+cmd-link-unresolved: "<red>Couldn't resolve '<input>' to a channel. Paste your channel URL or UC… id (or ask an admin)."
+cmd-link-started: "<gray>Channel <white><handle></white> (<channel_id>) linked. Add the code <aqua><code></aqua> to your channel description, then run <white>/youtube verify</white>.</gray>"
+
+cmd-verify-none: "<red>You haven't linked a YouTube channel. Use /youtube link first."
+cmd-verify-already: "<green>Your YouTube channel is already verified."
+cmd-verify-checking: "<gray>Checking your YouTube channel…"
+cmd-verify-success: "<green>Verified your YouTube channel <white><handle></white>!"
+cmd-verify-failed-api: "<red>Couldn't find the code <white><code></white> in your channel description. Add it and try again."
+cmd-verify-failed-manual: "<yellow>Your YouTube link is pending — an admin must confirm it."
+
+cmd-unlink-success: "<green>Unlinked your YouTube channel."
+cmd-unlink-none: "<red>You don't have a YouTube channel linked."
+
+cmd-list-empty: "<gray>You haven't linked a YouTube channel. Try <white>/youtube link</white>."
+cmd-list-entry: "<gray>YouTube: <white><handle></white> <dark_gray>(<channel_id>)</dark_gray> <status>"
+cmd-status-verified: "<green>(verified)</green>"
+cmd-status-pending: "<yellow>(pending)</yellow>"
+
+# Admin.
+cmd-set-usage: "<gray>Usage: <white>/youtube set <player> <@handle or channel URL></white>"
+cmd-set-success: "<green>Linked <white><player></white>'s YouTube as <white><handle></white> (<channel_id>, verified)."
+cmd-player-not-found: "<red>No known player named '<player>'. They must have joined the server before."
+cmd-approve-usage: "<gray>Usage: <white>/youtube approve <player> <subscribe|comment|like> <target></white>"
+cmd-approve-success: "<green>Approved <white><player></white>: <verb> <target>."
+cmd-revoke-success: "<yellow>Revoked <white><player></white>: <verb> <target>."
+cmd-reloaded: "<green>ClaimoYouTubeAddon configuration reloaded."
+cmd-reload-failed: "<red>Reload failed: <error>"
