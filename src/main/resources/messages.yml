@@ -19,6 +19,12 @@ cmd-link-resolving: "<gray>Looking up that YouTube channel…"
 cmd-link-unresolved: "<red>Couldn't resolve '<input>' to a channel. Paste your channel URL or UC… id (or ask an admin)."
 cmd-link-started: "<gray>Channel <white><handle></white> (<channel_id>) linked. Add the code <aqua><code></aqua> to your channel description, then run <white>/youtube verify</white>.</gray>"
 
+# Link-code dialog (1.21.7+; older servers only get the chat line above).
+# <code> and <handle> work in all three.
+dialog-link-title: "<gradient:#FF0000:#FF6B6B>Link your YouTube channel</gradient>"
+dialog-link-body: "<gray>Your verification code:</gray>\n\n<white><b><code></b></white>\n\n<gray>Copy it, add it to the description of <white><handle></white>, then run <white>/youtube verify</white>.</gray>"
+dialog-link-copy: "Copy code"
+
 cmd-verify-none: "<red>You haven't linked a YouTube channel. Use /youtube link first."
 cmd-verify-already: "<green>Your YouTube channel is already verified."
 cmd-verify-checking: "<gray>Checking your YouTube channel…"

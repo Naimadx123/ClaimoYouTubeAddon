@@ -35,6 +35,10 @@ class ClaimoYouTubeAddon : JavaPlugin() {
 
     private val configLoader = ConfigLoader(this)
 
+    val dialogsSupported: Boolean by lazy {
+        runCatching { Class.forName("io.papermc.paper.dialog.Dialog") }.isSuccess
+    }
+
     override fun onEnable() {
         youTubeConfig = configLoader.load()
         linkStorage = StorageFactory.create(this, youTubeConfig.storage)

@@ -56,6 +56,7 @@ class YouTubeCommand(private val plugin: ClaimoYouTubeAddon) : TabExecutor {
                         Placeholder.parsed("channel_id", channelId),
                         Placeholder.parsed("code", code),
                     )
+                    if (plugin.dialogsSupported) LinkCodeDialog.show(player, messages(), code, input)
                 }
             }
         }

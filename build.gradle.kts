@@ -3,7 +3,7 @@ plugins {
     id("com.gradleup.shadow") version "9.4.3"
 }
 
-val claimoApiVersion = "1.0"
+val claimoApiVersion = "1.4.4-SNAPSHOT"
 val hikariVersion = "6.3.0"
 
 repositories {
