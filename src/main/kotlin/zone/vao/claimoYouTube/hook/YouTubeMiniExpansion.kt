@@ -25,6 +25,6 @@ class YouTubeMiniExpansion(private val plugin: ClaimoYouTubeAddon) {
         builder.build().register()
     }
 
-    private fun tag(value: String?): Tag =
+    private fun tag(value: String?): Tag? =
         if (value == null) Tags.NULL_TAG else Tag.selfClosingInserting(Component.text(value))
 }
