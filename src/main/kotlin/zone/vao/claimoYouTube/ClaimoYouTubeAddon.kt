@@ -45,6 +45,8 @@ class ClaimoYouTubeAddon : JavaPlugin() {
         verifier = VerifierFactory.create(youTubeConfig, linkStorage, ytExecutor, logger)
 
         registerRequirementTypes()
+        registerPlaceholders()
+        registerMiniPlaceholders()
 
         val command = YouTubeCommand(this)
         getCommand("youtube")?.apply {
@@ -52,7 +54,7 @@ class ClaimoYouTubeAddon : JavaPlugin() {
             tabCompleter = command
         } ?: logger.warning("Command 'youtube' is missing from plugin.yml; the /youtube command is unavailable.")
 
-        logger.info("ClaimoYouTubeAddon enabled — ${YouTubeRequirementTypes.ENTRIES.size} requirement types registered (verifier: ${youTubeConfig.verifierType}).")
+        logger.info("ClaimoYouTubeAddon enabled - ${YouTubeRequirementTypes.ENTRIES.size} requirement types registered (verifier: ${youTubeConfig.verifierType}).")
     }
 
     override fun onDisable() {
@@ -67,6 +69,26 @@ class ClaimoYouTubeAddon : JavaPlugin() {
         linkStorage = StorageFactory.create(this, youTubeConfig.storage)
         verifier = VerifierFactory.create(youTubeConfig, linkStorage, ytExecutor, logger)
         old?.let { runCatching { it.close() } }
+    }
+
+    private fun registerPlaceholders() {
+        if (!server.pluginManager.isPluginEnabled("PlaceholderAPI")) return
+        runCatching {
+            val expansion = Class.forName("zone.vao.claimoYouTube.hook.YouTubeExpansion")
+                .getConstructor(ClaimoYouTubeAddon::class.java)
+                .newInstance(this)
+            expansion.javaClass.getMethod("register").invoke(expansion)
+        }.onFailure { logger.warning("Failed to register the PlaceholderAPI expansion: ${it.message}") }
+    }
+
+    private fun registerMiniPlaceholders() {
+        if (!server.pluginManager.isPluginEnabled("MiniPlaceholders")) return
+        runCatching {
+            val expansion = Class.forName("zone.vao.claimoYouTube.hook.YouTubeMiniExpansion")
+                .getConstructor(ClaimoYouTubeAddon::class.java)
+                .newInstance(this)
+            expansion.javaClass.getMethod("register").invoke(expansion)
+        }.onFailure { logger.warning("Failed to register the MiniPlaceholders expansion: ${it.message}") }
     }
 
     private fun registerRequirementTypes() {

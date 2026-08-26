@@ -25,6 +25,8 @@ class ConfigLoader(private val plugin: JavaPlugin) {
             commentMaxPages = (verifier?.getInt("comment-max-pages", 5) ?: 5).coerceIn(1, 50),
             requireVerifiedOwnership = verifier?.getBoolean("require-verified-ownership", true) ?: true,
             autoVerifyOwnership = verifier?.getBoolean("manual.auto-verify-ownership", false) ?: false,
+            placeholderTrue = main.getString("placeholders.true-value") ?: "true",
+            placeholderFalse = main.getString("placeholders.false-value") ?: "false",
             messages = parseMessages(messages),
         )
     }

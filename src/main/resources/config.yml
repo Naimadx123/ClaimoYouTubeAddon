@@ -1,11 +1,27 @@
-# ClaimoYouTubeAddon — YouTube voucher requirements for Claimo.
+# ClaimoYouTubeAddon - YouTube voucher requirements for Claimo.
 #
 # Registers these requirement types you can use in Claimo voucher files:
-#   youtube_subscribe  (target: a channel — URL, @handle, or UC… id)
-#   youtube_comment    (target: a video  — watch URL, youtu.be/shorts URL, or video id)
+#   youtube_subscribe  (target: a channel - URL, @handle, or UC… id)
+#   youtube_comment    (target: a video  - watch URL, youtu.be/shorts URL, or video id)
 #   youtube_like       (target: a video)
 #
 # Players link their channel with /youtube link <@handle | channel URL>, then /youtube verify.
+#
+# Placeholders (PlaceholderAPI: %claimoyt_<key>%, MiniPlaceholders: <claimoyt_<key>>):
+#   verifier     -> api / manual
+#   linked       -> whether the player has a channel linked
+#   verified     -> whether that channel is verified
+#   handle       -> what the player typed when linking (@handle or URL)
+#   channel_id   -> UC... id
+#   channel_url  -> link to the channel
+#   status       -> the cmd-status-* line from messages.yml, without colours
+# Channel data is served from a short-lived cache, so placeholders never block the main thread.
+
+# Text returned by the boolean placeholders (linked, verified) in both PlaceholderAPI and
+# MiniPlaceholders. Use it to show custom text instead of true/false.
+placeholders:
+  true-value: "true"
+  false-value: "false"
 
 # Where player -> YouTube channel links are stored.
 # type: yaml | sqlite | mysql | mariadb | postgresql

@@ -11,5 +11,7 @@ data class YouTubeConfig(
     val commentMaxPages: Int,
     val requireVerifiedOwnership: Boolean,
     val autoVerifyOwnership: Boolean,
+    val placeholderTrue: String,
+    val placeholderFalse: String,
     val messages: Messages,
 )

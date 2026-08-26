@@ -5,7 +5,7 @@ prefix: "<gray>[<red>YouTube</red>]</gray> "
 # <link> is a shortened, clickable link to the channel/video.
 requirement-youtube: "<verb> <link>"
 requirement-youtube-needs-link: "Link your YouTube first: <white>/youtube link <your channel></white>"
-requirement-youtube-error: "Couldn't verify YouTube (<verb> <link>) right now — try again shortly"
+requirement-youtube-error: "Couldn't verify YouTube (<verb> <link>) right now - try again shortly"
 requirement-youtube-misconfigured: "This YouTube requirement has no target configured"
 
 # /youtube command feedback.
@@ -30,7 +30,7 @@ cmd-verify-already: "<green>Your YouTube channel is already verified."
 cmd-verify-checking: "<gray>Checking your YouTube channel…"
 cmd-verify-success: "<green>Verified your YouTube channel <white><handle></white>!"
 cmd-verify-failed-api: "<red>Couldn't find the code <white><code></white> in your channel description. Add it and try again."
-cmd-verify-failed-manual: "<yellow>Your YouTube link is pending — an admin must confirm it."
+cmd-verify-failed-manual: "<yellow>Your YouTube link is pending - an admin must confirm it."
 
 cmd-unlink-success: "<green>Unlinked your YouTube channel."
 cmd-unlink-none: "<red>You don't have a YouTube channel linked."
@@ -39,6 +39,7 @@ cmd-list-empty: "<gray>You haven't linked a YouTube channel. Try <white>/youtube
 cmd-list-entry: "<gray>YouTube: <white><handle></white> <dark_gray>(<channel_id>)</dark_gray> <status>"
 cmd-status-verified: "<green>(verified)</green>"
 cmd-status-pending: "<yellow>(pending)</yellow>"
+cmd-status-unlinked: "<gray>(not linked)</gray>"
 
 # Admin.
 cmd-set-usage: "<gray>Usage: <white>/youtube set <player> <@handle or channel URL></white>"
